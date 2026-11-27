@@ -237,6 +237,8 @@ def build():
     OUT.mkdir(exist_ok=True)
     shutil.copytree(ROOT / 'assets', OUT / 'assets', dirs_exist_ok=True)
     shutil.copy2(ROOT / 'assets' / 'favicon.ico', OUT / 'favicon.ico')
+    for key in ROOT.glob('*.txt'):  # IndexNow key served at the site root
+        shutil.copy2(key, OUT / key.name)
 
     contents = {}
     for locale in ['en', 'pt']:
